@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroVision Terminal v3.0</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <main id="app-container">
+
+    <section id="screen-login" class="screen active">
+      <div class="card">
+        <h1 class="gradient-text">Нейро Мышки</h1>
+        <p class="subtitle">Авторизация</p>
+
+        <div id="login-error" class="form-error hidden"></div>
+
+        <form id="login-form">
+          <div class="input-group">
+            <label>Логин</label>
+            <input type="text" id="username" required placeholder="Введите логин">
+          </div>
+          <div class="input-group">
+            <label>Пароль</label>
+            <input type="password" id="password" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn primary-btn">Войти в систему</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="screen-source" class="screen">
+      <div class="card wide-card">
+        <h2>Источник данных</h2>
+        <div class="source-options">
+          <div class="source-card" data-method="file">
+            <div class="icon">📁</div>
+            <h3>Видео</h3>
+            <p>Локальные логи (MP4/AVI)</p>
+          </div>
+          <div class="source-card" data-method="stream">
+            <div class="icon">LIVE</div>
+            <h3>Поток</h3>
+            <p>Трансляция</p>
+          </div>
+        </div>
+
+        <div id="dynamic-inputs" class="hidden">
+          <div id="input-file-container" class="input-group">
+            <label>Загрузить файл</label>
+            <input type="file" id="video-file" accept="video/*">
+          </div>
+          <div id="input-stream-container" class="input-group hidden">
+            <label>URL Потока</label>
+            <input type="url" id="stream-url" placeholder="rtsp://192.168.1.1/live">
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <div id="source-error" class="form-error hidden"></div>
+          <button id="btn-analyze" class="btn primary-btn hidden">Начать анализ</button>
+          <div id="loader" class="loader hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-dashboard" class="screen">
+      <div class="dashboard-wrapper">
+        <div class="dashboard-header">
+          <div>
+            <h2 class="text-blue">Контрольная группа «А»</h2>
+
+            <p id="source-type-label" class="subtitle" style="margin: 6px 0 0; text-align:left;">
+              Источник: —
+            </p>
+
+            <div id="dashboard-status" class="status-indicator hidden">
+              <span class="dot"></span>
+              <span id="dashboard-status-text">Ожидание…</span>
+            </div>
+          </div>
+
+          <div class="tabs-container">
+            <button class="tab-btn active" data-id="ALL">Все</button>
+            <button class="tab-btn" data-id="M1">M1</button>
+            <button class="tab-btn" data-id="M2">M2</button>
+            <button class="tab-btn" data-id="M3">M3</button>
+            <button class="tab-btn" data-id="M4">M4</button>
+          </div>
+
+          <button id="btn-back" class="btn secondary-btn">Выход</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3 id="stat-title-1">Текущий объект</h3>
+            <span class="stat-value text-fuchsia" id="subject-name">Группа</span>
+          </div>
+          <div class="stat-card">
+            <h3 id="stat-title-2">Средняя активность</h3>
+            <span class="stat-value text-blue" id="avg-activity">0%</span>
+          </div>
+          <div class="stat-card">
+            <h3 id="stat-title-3">Дистанция (общая)</h3>
+            <span class="stat-value" id="total-distance">0 км</span>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-container large-chart">
+            <h3>Динамика активности (24ч)</h3>
+            <canvas id="timelineChart"></canvas>
+          </div>
+
+          <div class="chart-container">
+            <h3>Распределение состояний</h3>
+            <canvas id="behaviorBarChart"></canvas>
+          </div>
+
+          <div class="chart-container">
+            <h3>Нейро-профиль</h3>
+            <canvas id="profileRadarChart"></canvas>
+          </div>
+
+          <div class="chart-container">
+            <h3>Изменение веса (5д)</h3>
+            <canvas id="weightLineChart"></canvas>
+          </div>
+
+          <div class="chart-container">
+            <h3>Использование колеса</h3>
+            <canvas id="distanceBarChart"></canvas>
+          </div>
+
+          <div class="chart-container">
+            <h3>Индекс кортизола (стресс)</h3>
+            <canvas id="stressDoughnutChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

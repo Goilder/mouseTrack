@@ -58,3 +58,8 @@ coverage.xml
 
 # mypy
 .mypy_cache/
+
+#front
+./node_modules*
+./dist*
+android*
